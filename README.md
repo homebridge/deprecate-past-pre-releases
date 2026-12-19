@@ -65,9 +65,18 @@ bash scripts/create_npm_token.sh
 ```
 
 The script:
-1. Revokes any existing npm token named `Homebridge CI Token` to avoid stale credentials.
-2. Creates a new granular npm access token scoped to `read-write` on the packages `homebridge`, `homebridge-config-ui-x`, and `homebridge-plugin-ui-utils`, valid for 90 days.
-3. Upserts the token as the `NPM_TOKEN` secret on the `homebridge` GitHub org (visible to all org repositories).
+1. Creates a new granular npm access token named `Homebridge CI Deprecation Token <date>`, valid for 90 days, with `read-write` permission on these packages:
+   - `homebridge`
+   - `homebridge-config-ui-x`
+   - `@homebridge/hap-client`
+   - `@homebridge/hap-nodejs`
+   - `@homebridge/plugin-ui-utils`
+   - `@homebridge/ciao`
+2. Upserts the token as the `NPM_DEPRECATION_TOKEN` secret on the `homebridge` GitHub org (visible to all org repositories).
+
+The script does not revoke older tokens. Remove them by hand at <https://www.npmjs.com/settings/~/tokens>.
+
+> **Note:** If every version fails with `npm error code E404`, the token has most likely expired or does not cover the package. Add the package to `PACKAGES` in the script if it is missing, then run the script again.
 
 ---
 
