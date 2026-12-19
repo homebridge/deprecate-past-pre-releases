@@ -45,6 +45,9 @@ PACKAGES=(
   homebridge
   homebridge-config-ui-x
   @homebridge/hap-client
+  @homebridge/hap-nodejs
+  @homebridge/plugin-ui-utils
+  @homebridge/ciao
 )
 # ──────────────────────────────────────────────────────────
 
